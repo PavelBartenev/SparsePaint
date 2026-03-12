@@ -1,0 +1,17 @@
+mri_dir: /workspace/MSLesSeg_data/healthy_mri_flair/mri
+mask_dir: /workspace/MSLesSeg_data/healthy_mri_flair/gen_ms_masks
+filenames_file: /workspace/MSLesSeg_data/healthy_mri_flair/mri_good_filenames.txt
+image_size: [218, 160, 160]
+start: 1
+end: 51
+
+batch_size: 1
+microbatch: 1
+
+gpu_id: 2
+master_port: '6021'
+
+name: MSFlair_100_000iter_3d_persample_norm
+ckpt_name: iteration_100000.pt
+
+partition: 100_000_iter_51_patients_new_masks

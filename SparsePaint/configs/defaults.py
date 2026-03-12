@@ -1,0 +1,322 @@
+DEFAULT_ARGS = [
+    # ---------- basic ----------
+    {
+        "flags": ["--config"],
+        "type": str,
+        "default": None,
+        "help": "Path to YAML config file (CLI > YAML > code defaults)",
+    },
+    {
+        "flags": ["--seed"],
+        "type": int,
+        "default": 0,
+    },
+    {
+        "flags": ["--name"],
+        "type": str,
+        "default": None,
+        "help": "experiment ID",
+    },
+    {
+        "flags": ["--ckpt"],
+        "type": str,
+        "default": None,
+        "help": "resumed checkpoint name",
+    },
+    {
+        "flags": ["--ckpt_name"],
+        "type": str,
+        "default": "latest.pt",
+        "help": "ckpt name",
+    },
+    {
+        "flags": ["--mri-dir"],
+        "dest": "mri_dir",
+        "type": str,
+        "default": None,
+        "help": "Path to MRI volumes for MSLesSegHealthyDataset",
+    },
+    {
+        "flags": ["--mask-dir"],
+        "dest": "mask_dir",
+        "type": str,
+        "default": None,
+        "help": "Path to masks for MSLesSegHealthyDataset",
+    },
+    {
+        "flags": ["--filenames-file"],
+        "dest": "filenames_file",
+        "type": str,
+        "default": None,
+        "help": "Path to text file with list of filenames",
+    },
+    {
+        "flags": ["--start"],
+        "type": int,
+        "default": 0,
+    },
+    {
+        "flags": ["--end"],
+        "type": int,
+        "default": -1,
+    },
+    {
+        "flags": ["--gpu"],
+        "type": int,
+        "default": None,
+        "help": "set only if you wish to run on a particular device",
+    },
+    {
+        "flags": ["--gpu-id"],
+        "dest": "gpu_id",
+        "type": int,
+        "default": 0,
+        "help": "gpu id to run on (0, 1, 2, ...)",
+    },
+    {
+        "flags": ["--n-gpu-per-node"],
+        "dest": "n_gpu_per_node",
+        "type": int,
+        "default": 1,
+        "help": "number of gpu on each node",
+    },
+    {
+        "flags": ["--master-address"],
+        "type": str,
+        "default": "localhost",
+        "help": "address for master",
+    },
+    {
+        "flags": ["--master-port"],
+        "type": str,
+        "default": "6020",
+        "help": "port",
+    },
+    {
+        "flags": ["--node-rank"],
+        "type": int,
+        "default": 0,
+        "help": "the index of node",
+    },
+    {
+        "flags": ["--num-proc-node"],
+        "type": int,
+        "default": 1,
+        "help": "The number of nodes in multi node env",
+    },
+    {
+        "flags": ["--partition"],
+        "type": str,
+        "default": None,
+        "help": "name of the sample (authors implied more than that)",
+    },
+
+    # ---------- SB model ----------
+    {
+        "flags": ["--image-size"],
+        "dest": "image_size",
+        "type": list,
+        "default": [256, 256, 256],
+    },
+    {
+        "flags": ["--corrupt"],
+        "type": str,
+        "default": None,
+        "help": "restoration task",
+    },
+    {
+        "flags": ["--t0"],
+        "type": float,
+        "default": 1e-4,
+        "help": "sigma start time in network parametrization",
+    },
+    {
+        "flags": ["--T"],
+        "type": float,
+        "default": 1.0,
+        "help": "sigma end time in network parametrization",
+    },
+    {
+        "flags": ["--interval"],
+        "type": int,
+        "default": 1000,
+        "help": "number of interval",
+    },
+    {
+        "flags": ["--nfe"],
+        "type": int,
+        "default": None,
+        "help": "sampling steps",
+    },
+    {
+        "flags": ["--beta-max"],
+        "dest": "beta_max",
+        "type": float,
+        "default": 0.3,
+        "help": "max diffusion for the diffusion model",
+    },
+    {
+        "flags": ["--ot-ode"],
+        "dest": "ot_ode",
+        "action": "store_true",
+        "help": "use OT-ODE model",
+    },
+    {
+        "flags": ["--clip-denoise"],
+        "dest": "clip_denoise",
+        "action": "store_true",
+        "help": "clamp predicted image to [-1,1] at each",
+    },
+
+    # ---------- conditional network ----------
+    {
+        "flags": ["--cond-x1"],
+        "dest": "cond_x1",
+        "action": "store_true",
+        "help": "conditional the network on degraded images",
+    },
+    {
+        "flags": ["--add-x1-noise"],
+        "dest": "add_x1_noise",
+        "action": "store_true",
+        "help": "add noise to conditional network",
+    },
+    {
+        "flags": ["--autoregression"],
+        "action": "store_true",
+        "help": "train in autoregressive fashion",
+    },
+    {
+        "flags": ["--autoregression-coeff"],
+        "dest": "autoregression_coeff",
+        "type": float,
+        "default": 0.5,
+        "help": "coeff before autoregression loss term",
+    },
+
+    # ---------- optimizer and loss ----------
+    {
+        "flags": ["--batch-size"],
+        "dest": "batch_size",
+        "type": int,
+        "default": 256,
+    },
+    {
+        "flags": ["--microbatch"],
+        "type": int,
+        "default": 2,
+        "help": "accumulate gradient over microbatch until full batch-size",
+    },
+    {
+        "flags": ["--num-itr"],
+        "dest": "num_itr",
+        "type": int,
+        "default": 1000000,
+        "help": "training iteration",
+    },
+    {
+        "flags": ["--lr"],
+        "type": float,
+        "default": 5e-5,
+        "help": "learning rate",
+    },
+    {
+        "flags": ["--lr-gamma"],
+        "dest": "lr_gamma",
+        "type": float,
+        "default": 0.99,
+        "help": "learning rate decay ratio",
+    },
+    {
+        "flags": ["--lr-step"],
+        "dest": "lr_step",
+        "type": int,
+        "default": 1000,
+        "help": "learning rate decay step size",
+    },
+    {
+        "flags": ["--l2-norm"],
+        "dest": "l2_norm",
+        "type": float,
+        "default": 0.0,
+    },
+    {
+        "flags": ["--ema"],
+        "type": float,
+        "default": 0.99,
+    },
+
+    # ---------- path and logging ----------
+    {
+        "flags": ["--root_dir"],
+        "type": str,
+        "default": None,
+    },
+    {
+        "flags": ["--dataset-dir"],
+        "dest": "dataset_dir",
+        "type": str,  # convert to Path later
+        "default": "/dataset",
+        "help": "path to LMDB dataset",
+    },
+    {
+        "flags": ["--log-dir"],
+        "dest": "log_dir",
+        "type": str,  # convert to Path later
+        "default": ".log",
+        "help": "path to log std outputs and writer data",
+    },
+    {
+        "flags": ["--split-id"],
+        "dest": "split_id",
+        "type": int,
+        "default": None,
+        "help": "split id",
+    },
+    {
+        "flags": ["--flair"],
+        "type": bool,
+        "default": None,
+        "help": "train on flair",
+    },
+    {
+        "flags": ["--t1andflair"],
+        "type": bool,
+        "default": None,
+        "help": "train on flair",
+    },
+    {
+        "flags": ["--splits-filename"],
+        "type": str,
+        "default": None,
+        "help": "name of file with splits description",
+    },
+    {
+        "flags": ["--log-writer"],
+        "dest": "log_writer",
+        "type": str,
+        "default": None,
+        "help": "log writer: can be tensorbard, wandb, or None",
+    },
+    {
+        "flags": ["--wandb-api-key"],
+        "dest": "wandb_api_key",
+        "type": str,
+        "default": None,
+        "help": "unique API key of your W&B account",
+    },
+    {
+        "flags": ["--wandb-user"],
+        "dest": "wandb_user",
+        "type": str,
+        "default": None,
+        "help": "user name of your W&B account",
+    },
+    {
+        "flags": ["--save-model-iter"],
+        "dest": "save_model_iter",
+        "type": int,
+        "default": 5000,
+        "help": "save model checkpoint",
+    },
+]

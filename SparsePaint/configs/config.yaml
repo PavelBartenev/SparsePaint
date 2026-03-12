@@ -1,0 +1,15 @@
+name: MSFlair_100_000iter_3d_persample_norm
+root_dir: /workspace/MSLesSeg_data/MSLesSeg_Dataset/train 
+log_dir: /workspace/MS-project/inpainting/I2SB/logs/MSFlair_100_000iter_3d_persample_norm
+
+corrupt: inpaint
+image_size: [218, 160, 160]
+
+batch_size: 1 
+microbatch: 1 
+num_itr: 100001
+save_model_iter: 10000
+
+gpu_id: 3
+master_port: '6025'
+
