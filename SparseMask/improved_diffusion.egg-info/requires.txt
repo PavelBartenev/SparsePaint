@@ -1,0 +1,7 @@
+blobfile>=1.0.5
+torch
+tqdm
+pillow
+numpy
+scipy
+nibabel

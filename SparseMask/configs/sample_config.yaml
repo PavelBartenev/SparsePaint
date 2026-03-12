@@ -1,0 +1,15 @@
+data_dir: /workspace/MSLesSeg_data/healthy_mri_flair
+model_path: /workspace/MS-project/masks-generation/improved-diffusion/run_logs/100_000_itr_mse_sdf_coord_grid/ema_0.9999_100000.pt
+batch_size: 1
+num_samples: 77
+image_size: [109, 64, 64]
+predict_xstart: true
+image_cond: true
+in_channels: 5
+dims: 3
+log_dir: /workspace/MS-project/masks-generation/improved-diffusion/gen_images/100_000_itr_mse_sdf_coord_grid/100000_itr_full/
+device: cuda:3
+use_fp16: true
+
+num_channels: 32
+num_heads: 1

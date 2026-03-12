@@ -1,0 +1,22 @@
+data_dir: /workspace/MSLesSeg_data/MSLesSeg_Dataset/train
+batch_size: 1
+image_size: [109, 64, 64]
+predict_xstart: true
+image_cond: true
+use_bce: false
+use_sdf: true
+use_coord_grid: true
+in_channels: 5
+dims: 3
+log_dir: /workspace/MS-project/masks-generation/improved-diffusion/run_logs/200_000_itr_mse_sdf_coord_grid
+device: cuda:0
+use_fp16: true
+lr_anneal_steps: 200000
+
+num_channels: 32
+num_heads: 1
+
+save_interval: 10000
+
+resume_checkpoint: /workspace/MS-project/masks-generation/improved-diffusion/run_logs/100_000_itr_mse_sdf_coord_grid/ema_0.9999_100000.pt
+
